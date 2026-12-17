@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Habit Tracker — Small steps, every day</title>
+<meta name="description" content="A calm, mobile-first habit tracker with streaks, weekly views and progress rings. Your data stays in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">✓</div>
+    <div><strong>Habit Tracker</strong><small id="todayLabel">Today</small></div>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <div class="hero-copy">
+      <p class="label">Today's progress</p>
+      <h1><span id="doneCount">0</span><span class="of"> / <span id="totalCount">0</span> done</span></h1>
+      <p class="hero-note" id="heroNote">One small tick at a time.</p>
+      <div class="hero-stats">
+        <div><span>🔥 Best streak</span><strong id="bestStreak">0 days</strong></div>
+        <div><span>✦ Total check-ins</span><strong id="totalCheckins">0</strong></div>
+        <div><span>◎ This week</span><strong id="weekPct">0%</strong></div>
+      </div>
+    </div>
+    <div class="ring-wrap" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 120 120">
+        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="ring-center"><strong id="ringPct">0%</strong><small>today</small></div>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <div class="card-head">
+      <h2>Your habits</h2>
+      <div class="segmented" role="tablist" aria-label="Filter habits">
+        <button class="seg active" data-filter="all">All</button>
+        <button class="seg" data-filter="pending">Pending</button>
+        <button class="seg" data-filter="done">Done</button>
+      </div>
+    </div>
+    <div id="habitList" class="habit-list"></div>
+    <p class="empty" id="emptyState" hidden>No habits here yet. Add your first one below 👇</p>
+  </section>
+
+  <section class="card reveal">
+    <h2>Add a habit</h2>
+    <p class="muted">Keep it tiny enough that a bad day can't stop you.</p>
+    <form id="habitForm">
+      <label>Habit name
+        <input id="nameInput" type="text" placeholder="e.g. Read 10 pages" maxlength="48" required autocomplete="off">
+      </label>
+      <div>
+        <span class="field-label">Pick an icon</span>
+        <div class="icon-picker" id="iconPicker"></div>
+      </div>
+      <div>
+        <span class="field-label">Colour</span>
+        <div class="color-picker" id="colorPicker"></div>
+      </div>
+      <label>Goal per week
+        <select id="goalInput">
+          <option value="7">Every day (7×)</option>
+          <option value="5" selected>5 days a week</option>
+          <option value="3">3 days a week</option>
+          <option value="2">2 days a week</option>
+          <option value="1">Once a week</option>
+        </select>
+      </label>
+      <button class="primary" type="submit">Add habit</button>
+    </form>
+  </section>
+
+  <section class="card reveal">
+    <div class="card-head">
+      <h2>Last 7 days</h2>
+      <span class="muted" id="weekRange"></span>
+    </div>
+    <div class="week-chart" id="weekChart"></div>
+    <p class="muted chart-note">Bars show how many habits you completed each day. Tap a day-dot on any habit to fix a missed tick.</p>
+  </section>
+
+  <footer>Built by <a href="https://siddhesh3586.github.io/" target="_blank" rel="noopener">Siddhesh</a> · Data saved only in your browser</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
