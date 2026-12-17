@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Habit Tracker — Small steps, every day</title>
 <meta name="description" content="A calm, mobile-first habit tracker with streaks, weekly views and progress rings. Your data stays in your browser.">
+<meta name="theme-color" content="#2e1a12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Habit Tracker — Small steps, every day">
+<meta property="og:description" content="Streaks, weekly views and a progress ring for the habits that matter. Data stays in your browser.">
+<meta property="og:url" content="https://siddhesh3586.github.io/habit-tracker/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4a28 28 0 1 1-19.8 47.8L8 60l4.4-13.2A28 28 0 0 1 32 4z' fill='%232e1a12'/%3E%3Cpath d='M20 33.5l8.5 8.5L45 24' fill='none' stroke='%23e8a33d' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -41,9 +48,9 @@
     <div class="card-head">
       <h2>Your habits</h2>
       <div class="segmented" role="tablist" aria-label="Filter habits">
-        <button class="seg active" data-filter="all">All</button>
-        <button class="seg" data-filter="pending">Pending</button>
-        <button class="seg" data-filter="done">Done</button>
+        <button class="seg active" data-filter="all" aria-pressed="true">All</button>
+        <button class="seg" data-filter="pending" aria-pressed="false">Pending</button>
+        <button class="seg" data-filter="done" aria-pressed="false">Done</button>
       </div>
     </div>
     <div id="habitList" class="habit-list"></div>

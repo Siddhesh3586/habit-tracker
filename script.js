@@ -140,7 +140,7 @@ function render() {
   });
   countUp(els.doneCount, doneToday);
   els.totalCount.textContent = total;
-  els.ringPct.textContent = `${pct}%`;
+  countUp(els.ringPct, pct, '%');
   const circumference = 326.7;
   requestAnimationFrame(() => {
     els.ringFg.style.strokeDashoffset = String(circumference * (1 - pct / 100));
@@ -153,11 +153,11 @@ function render() {
           : 'One small tick at a time.';
 
   const best = habits.reduce((m, h) => Math.max(m, streakOf(h)), 0);
-  els.bestStreak.textContent = `${best} day${best === 1 ? '' : 's'}`;
+  countUp(els.bestStreak, best, best === 1 ? ' day' : ' days');
   countUp(els.totalCheckins, habits.reduce((sum, h) => sum + h.checks.length, 0));
   const weekPossible = total * 7;
   const weekDone = habits.reduce((sum, h) => sum + weekDoneCount(h, days), 0);
-  els.weekPct.textContent = weekPossible ? `${Math.round((weekDone / weekPossible) * 100)}%` : '0%';
+  countUp(els.weekPct, weekPossible ? Math.round((weekDone / weekPossible) * 100) : 0, '%');
 
   const visible = habits.filter((h) => {
     const done = h.checks.includes(tKey);
@@ -262,7 +262,10 @@ els.habitList.addEventListener('click', (e) => {
 
 document.querySelectorAll('.seg').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.seg').forEach((b) => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('.seg').forEach((b) => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
     filter = btn.dataset.filter;
     render();
   });

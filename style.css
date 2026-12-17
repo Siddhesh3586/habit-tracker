@@ -139,7 +139,13 @@ body::before{content:"";position:fixed;inset:-40%;z-index:-1;pointer-events:none
   overflow:hidden;margin-top:9px;max-width:230px}
 .goal-bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--hc,#c4531d);
   transition:width 1s var(--ease)}
-.empty{color:var(--muted);text-align:center;padding:26px 8px}
+.empty{color:var(--muted);text-align:center;padding:34px 18px 30px;font-size:14.5px;
+  border:1.5px dashed var(--border);border-radius:20px;background:var(--bg);
+  animation:habitIn .6s var(--spring) both}
+.empty::before{content:"✓";display:grid;place-items:center;width:54px;height:54px;margin:0 auto 13px;
+  border-radius:50%;border:2px dashed var(--amber);color:var(--accent);font-size:24px;font-weight:900;
+  background:var(--accent-soft);animation:emptyFloat 3.6s ease-in-out infinite}
+@keyframes emptyFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
 
 form{display:grid;gap:15px;margin-top:14px}
 label{display:grid;gap:6px;font-size:14px;font-weight:600}
@@ -214,3 +220,30 @@ footer a{color:var(--accent);font-weight:700;text-decoration:none}
     transition-duration:.01ms!important}
   .reveal{opacity:1}
 }
+
+/* ---- premium finish: paper grain, focus rings, staggered details ---- */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--amber);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--amber);outline-offset:3px;border-radius:8px}
+.hero-stats div{animation:statIn .7s var(--spring) both}
+.hero-stats div:nth-child(2){animation-delay:.12s}
+.hero-stats div:nth-child(3){animation-delay:.24s}
+@keyframes statIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.ring-wrap{animation:ringIn .9s var(--spring) .15s both}
+@keyframes ringIn{from{opacity:0;transform:scale(.82) rotate(-8deg)}to{opacity:1;transform:none}}
+.day-col .day-bar{transition:height 1s var(--ease)}
+.day-col:nth-child(2) .day-bar{transition-delay:.06s}
+.day-col:nth-child(3) .day-bar{transition-delay:.12s}
+.day-col:nth-child(4) .day-bar{transition-delay:.18s}
+.day-col:nth-child(5) .day-bar{transition-delay:.24s}
+.day-col:nth-child(6) .day-bar{transition-delay:.3s}
+.day-col:nth-child(7) .day-bar{transition-delay:.36s}
+.day-col b{animation:statIn .55s var(--spring) both}
+.day-col:nth-child(2) b{animation-delay:.06s}.day-col:nth-child(3) b{animation-delay:.12s}
+.day-col:nth-child(4) b{animation-delay:.18s}.day-col:nth-child(5) b{animation-delay:.24s}
+.day-col:nth-child(6) b{animation-delay:.3s}.day-col:nth-child(7) b{animation-delay:.36s}
+.habit.done .habit-icon{animation:tickPop .55s var(--spring)}
+footer a{transition:opacity .25s}
+footer a:hover{opacity:.7;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.empty::before{animation:none}}
