@@ -1,0 +1,225 @@
+/* ============================================================
+   UNIQUE IDENTITY — "Wall Calendar"
+   A tear-off Indian wall calendar hung by the door: white date
+   pages, a terracotta-red header band, perforated tear lines,
+   square date-grid cells, and ticks rubber-stamped in ink.
+   Override layer only — loaded after style.css.
+   No features / IDs / storage keys touched.
+   ============================================================ */
+:root{
+  --bg:#e9e2d4;            /* wall behind the calendar */
+  --card:#fffdf6;          /* calendar paper */
+  --text:#33241a;
+  --muted:#8a7460;
+  --border:#d8c9ae;
+  --ink:#3a1c10;
+  --accent:#b83a1e;        /* terracotta stamp red */
+  --accent-soft:#f6e0d2;
+  --amber:#c97b1e;
+  --sage:#5f7a4e;
+  --shadow:3px 4px 0 rgba(58,28,16,.14),0 14px 28px -18px rgba(58,28,16,.45);
+  --cal-serif:Georgia,"Times New Roman",serif;
+  --cal-mono:"Courier New",ui-monospace,monospace;
+}
+body.dark{
+  --bg:#1d1712;--card:#2a211a;--text:#f2e7d7;--muted:#b09a80;--border:#463629;
+  --ink:#140c07;--accent:#e2603c;--accent-soft:#3d2417;
+  --shadow:3px 4px 0 rgba(0,0,0,.4),0 14px 28px -18px rgba(0,0,0,.7);
+}
+
+/* ---- the wall: faint date-grid ruled paper, no drifting blobs ---- */
+body{
+  font-family:Verdana,Geneva,-apple-system,"Segoe UI",sans-serif;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 47px,rgba(184,58,30,.055) 47px 48px),
+    repeating-linear-gradient(90deg,transparent 0 47px,rgba(184,58,30,.055) 47px 48px),
+    var(--bg);
+}
+body::before{display:none;animation:none}          /* kill generic glow drift */
+/* let page tilts survive the entrance animation (content never hidden) */
+.reveal{opacity:1;animation-fill-mode:backwards}
+.hero-stats div,.ring-wrap{animation-fill-mode:backwards}
+body::after{opacity:.028}                          /* whisper of paper grain */
+
+/* ---- topbar: the calendar's printed header strip ---- */
+.topbar{
+  background:var(--accent);color:#fff6ea;
+  border-bottom:4px double rgba(255,246,234,.65);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  padding:12px 18px;
+}
+.brand strong{font-family:var(--cal-serif);font-size:19px;letter-spacing:.02em;text-transform:uppercase}
+.brand small{color:rgba(255,246,234,.82);font-family:var(--cal-mono);font-size:12px;letter-spacing:.04em}
+.logo{
+  border-radius:4px;background:#fff6ea;color:var(--accent);
+  border:2.5px solid var(--accent);outline:1.5px dashed rgba(255,246,234,.8);outline-offset:3px;
+  box-shadow:2px 3px 0 rgba(58,28,16,.35);transform:rotate(-5deg);
+  font-family:var(--cal-serif);
+}
+.logo:hover{transform:rotate(4deg) scale(1.06)}
+.icon-btn{border-radius:4px;border:2px solid rgba(255,246,234,.7);background:transparent;color:#fff6ea;box-shadow:2px 2px 0 rgba(58,28,16,.3)}
+.icon-btn:hover{transform:translateY(-1px) rotate(-6deg)}
+
+/* ---- hero: today's torn-off date page ---- */
+.hero{
+  border-radius:3px;color:var(--text);
+  background:
+    linear-gradient(180deg,var(--accent) 0 44px,transparent 44px),
+    var(--card);
+  border:1px solid var(--border);
+  box-shadow:4px 6px 0 rgba(58,28,16,.16),0 22px 40px -22px rgba(58,28,16,.55);
+  padding:64px 24px 26px;transform:rotate(-.4deg);
+}
+/* perforated tear line under the red band */
+.hero::before{
+  inset:auto;left:0;right:0;top:44px;height:10px;transform:none;animation:none;
+  background:radial-gradient(circle at 8px 5px,var(--bg) 3.2px,transparent 3.6px);
+  background-size:22px 10px;background-repeat:repeat-x;
+}
+/* hanging hole + string dot at top centre */
+.hero::after{
+  width:16px;height:16px;left:50%;bottom:auto;top:13px;margin-left:-8px;
+  border-radius:50%;border:3px solid rgba(255,246,234,.9);background:var(--bg);
+  box-shadow:none;animation:none;
+}
+.hero .label{
+  position:absolute;top:-50px;left:0;color:#fff6ea;opacity:1;
+  font-family:var(--cal-mono);letter-spacing:.28em;font-size:12px;
+}
+.hero-copy{position:relative}
+.hero h1{font-family:var(--cal-serif);font-weight:700;letter-spacing:0;color:var(--accent)}
+.hero h1 .of{color:var(--muted);opacity:1;font-size:.4em}
+.hero-note{font-family:var(--cal-serif);font-style:italic;opacity:1;color:var(--muted)}
+.hero-stats div{
+  background:transparent;border:1.5px solid var(--border);border-radius:3px;
+  backdrop-filter:none;box-shadow:2px 2px 0 rgba(58,28,16,.10);
+}
+.hero-stats div:nth-child(odd){transform:rotate(-1deg)}
+.hero-stats div:nth-child(even){transform:rotate(1deg)}
+.hero-stats div:hover{background:var(--accent-soft);transform:rotate(0) translateY(-2px)}
+.hero-stats span{font-family:var(--cal-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.hero-stats strong{font-family:var(--cal-serif);color:var(--accent)}
+/* progress ring becomes a dashed ink stamp circle */
+.ring-bg{stroke:var(--border);stroke-dasharray:3 5}
+.ring-fg{stroke:var(--accent);filter:none;stroke-linecap:butt}
+.ring-center strong{font-family:var(--cal-serif);color:var(--accent)}
+.ring-center small{font-family:var(--cal-mono);color:var(--muted);opacity:1}
+
+/* ---- cards: stacked calendar pages, square corners, tear edge ---- */
+.card{
+  border-radius:3px;border:1px solid var(--border);
+  box-shadow:var(--shadow);position:relative;
+}
+.wrap .card:nth-of-type(odd){transform:rotate(.35deg)}
+.wrap .card:nth-of-type(even){transform:rotate(-.35deg)}
+.card:hover{transform:rotate(0) translateY(-2px)}
+.card::before{ /* torn perforation along the top of every page */
+  content:"";position:absolute;left:10px;right:10px;top:7px;height:8px;pointer-events:none;
+  background:radial-gradient(circle at 6px 4px,var(--bg) 2.6px,transparent 3px);
+  background-size:20px 8px;background-repeat:repeat-x;opacity:.9;
+}
+.card h2{
+  font-family:var(--cal-serif);text-transform:uppercase;letter-spacing:.06em;font-size:18px;
+  border-bottom:3px double var(--accent);padding-bottom:6px;display:inline-block;
+}
+.muted{font-family:var(--cal-serif);font-style:italic}
+
+/* ---- filter tabs: printed date tabs, not pills ---- */
+.segmented{background:transparent;border:1.5px solid var(--border);border-radius:3px;padding:3px}
+.seg{border-radius:2px;font-family:var(--cal-mono);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.seg.active{background:var(--accent);color:#fff6ea;box-shadow:2px 2px 0 rgba(58,28,16,.3)}
+
+/* ---- habit rows: ruled entries on the page ---- */
+.habit{
+  border-radius:3px;background:var(--card);
+  border:1px solid var(--border);border-left:6px solid var(--hc,#b83a1e);
+  box-shadow:2px 3px 0 rgba(58,28,16,.10);
+}
+.habit::before{display:none}
+.habit:hover{transform:translateX(3px);box-shadow:3px 4px 0 rgba(58,28,16,.14)}
+.habit-icon{border-radius:3px;border:1.5px dashed var(--border);background:var(--bg)}
+.habit:hover .habit-icon{transform:rotate(-5deg) scale(1.08)}
+.habit-main strong{font-family:var(--cal-serif);font-size:17px}
+.habit-meta{font-family:var(--cal-mono);font-size:12px}
+.habit-meta .streak{color:var(--accent)}
+/* week dots -> square date-grid cells */
+.dot-day{
+  border-radius:2px;border:1.5px solid var(--border);background:var(--card);
+  font-family:var(--cal-mono);box-shadow:1.5px 1.5px 0 rgba(58,28,16,.12);
+}
+.dot-day:hover{transform:translateY(-2px) rotate(-3deg)}
+.dot-day.filled{
+  background:var(--hc,#b83a1e);color:#fff6ea;box-shadow:1.5px 1.5px 0 rgba(58,28,16,.3);
+  transform:rotate(-4deg);
+}
+.dot-day.today{outline:2px solid var(--accent);outline-offset:1.5px}
+/* the tick: a rubber stamp, slammed in rotated */
+.check-btn{
+  border-radius:6px;border:3px double var(--border);background:transparent;
+  transform:rotate(-5deg);font-family:var(--cal-serif);
+}
+.check-btn:hover{transform:rotate(3deg) scale(1.08);border-color:var(--hc,#b83a1e)}
+.habit.done .check-btn{
+  background:transparent;color:var(--hc,#b83a1e);
+  border:3.5px double var(--hc,#b83a1e);box-shadow:none;
+  transform:rotate(-9deg);animation:stampSlam .38s cubic-bezier(.2,1.6,.4,1);
+}
+@keyframes stampSlam{
+  0%{transform:scale(1.9) rotate(-20deg);opacity:.25}
+  55%{transform:scale(.92) rotate(-7deg);opacity:1}
+  100%{transform:scale(1) rotate(-9deg)}
+}
+.habit.done .habit-icon{animation:stampSlam .38s cubic-bezier(.2,1.6,.4,1)}
+.goal-bar{border-radius:2px;height:9px;background:var(--bg)}
+.goal-bar i{border-radius:0;background:repeating-linear-gradient(90deg,var(--hc,#b83a1e) 0 9px,transparent 9px 12px)}
+.empty{border-radius:3px;border:2px dashed var(--border);background:var(--bg);font-family:var(--cal-serif);font-style:italic}
+.empty::before{border-radius:6px;border:3px double var(--accent);background:transparent;color:var(--accent);transform:rotate(-8deg)}
+
+/* ---- form: filling in the calendar's blank page ---- */
+label,.field-label{font-family:var(--cal-mono);text-transform:uppercase;letter-spacing:.07em;font-size:12px;color:var(--muted)}
+input,select{
+  border-radius:3px;border:1.5px solid var(--border);background:var(--bg);
+  font-family:var(--cal-serif);box-shadow:inset 2px 2px 0 rgba(58,28,16,.06);
+}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);transform:none}
+.pick{border-radius:3px;border:1.5px solid var(--border);background:var(--bg);box-shadow:2px 2px 0 rgba(58,28,16,.10)}
+.pick.selected{border-color:var(--accent);background:var(--accent-soft);transform:rotate(-4deg) scale(1.08);box-shadow:2px 2px 0 rgba(184,58,30,.35)}
+.swatch{border-radius:4px;transform:rotate(-4deg)}
+.swatch.selected{border-color:var(--card);box-shadow:0 0 0 2.5px var(--sc),2px 3px 0 rgba(58,28,16,.25);transform:rotate(3deg) scale(1.12)}
+.primary{
+  border-radius:3px;background:var(--accent);color:#fff6ea;
+  font-family:var(--cal-serif);text-transform:uppercase;letter-spacing:.14em;
+  border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+}
+.primary::after{display:none}
+.primary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.primary:active{transform:translate(3px,3px) scale(1);box-shadow:1px 1px 0 var(--ink)}
+
+/* ---- week chart: columns of stamped date blocks ---- */
+.day-bar-track{border-radius:3px;background:var(--bg);border:1.5px solid var(--border)}
+.day-bar{border-radius:0;background:repeating-linear-gradient(0deg,var(--accent) 0 11px,rgba(255,246,234,.35) 11px 13px)}
+.day-col.today .day-bar{background:repeating-linear-gradient(0deg,var(--amber) 0 11px,rgba(255,246,234,.4) 11px 13px);box-shadow:none}
+.day-col small{font-family:var(--cal-mono);text-transform:uppercase;letter-spacing:.05em}
+.day-col.today small{color:var(--accent)}
+.day-col b{font-family:var(--cal-serif)}
+
+footer{font-family:var(--cal-mono);font-size:12px}
+footer a{color:var(--accent)}
+.toast{
+  border-radius:4px;background:var(--card);color:var(--accent);
+  border:3px double var(--accent);font-family:var(--cal-serif);
+  transform:translate(-50%,90px) rotate(-3deg);box-shadow:3px 4px 0 rgba(58,28,16,.25);
+}
+.toast.show{transform:translate(-50%,0) rotate(-2deg)}
+::selection{background:var(--accent);color:#fff6ea}
+:focus-visible{outline-color:var(--accent)}
+
+@media(max-width:560px){
+  .hero{padding:60px 18px 22px}
+  .hero .label{top:-47px}
+  .card{padding:20px 16px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .habit.done .check-btn,.habit.done .habit-icon{animation:none}
+  .wrap .card,.hero,.hero-stats div{transform:none}
+}
